@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h2>Student Dashboard</h2>
+<p>Welcome, {{ user.name if user else 'Student' }}!</p>
+
+{% if user %}
+<h3>My Profile</h3>
+<div class="profile-info">
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>USN:</strong> {{ user.usn or 'Not Available' }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Phone:</strong> {{ user.phone_no or 'Not Available' }}</p>
+    <p><strong>DOB:</strong> {{ user.dob or 'Not Available' }}</p>
+    <p><strong>Gender:</strong> {{ user.gender or 'Not Available' }}</p>
+    <p><strong>Address:</strong> {{ user.address or 'Not Available' }}</p>
+    <p><strong>Course:</strong> {{ user.course or 'Not Available' }}</p>
+</div>
+{% endif %}
+
+<h3>Announcements</h3>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Content</th>
+        <th>Date</th>
+    </tr>
+    {% for announcement in announcements %}
+    <tr>
+        <td>{{ announcement.title }}</td>
+        <td>{{ announcement.content }}</td>
+        <td>{{ announcement.date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Attendance</h3>
+<table>
+    <tr>
+        <th>Course</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+    {% for record in attendance %}
+    <tr>
+        <td>{{ record.course_name }}</td>
+        <td>{{ record.date }}</td>
+        <td>{{ record.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Results</h3>
+<table>
+    <tr>
+        <th>Course</th>
+        <th>Grade</th>
+    </tr>
+    {% for result in results %}
+    <tr>
+        <td>{{ result.course_name }}</td>
+        <td>{{ result.grade }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Timetable</h3>
+<table>
+    <tr>
+        <th>Course</th>
+        <th>Day</th>
+        <th>Time</th>
+    </tr>
+    {% for slot in timetable %}
+    <tr>
+        <td>{{ slot.course_name }}</td>
+        <td>{{ slot.day }}</td>
+        <td>{{ slot.time }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Assignments</h3>
+<table>
+    <tr>
+        <th>Course</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Deadline</th>
+    </tr>
+    {% for assignment in assignments %}
+    <tr>
+        <td>{{ assignment.course_name }}</td>
+        <td>{{ assignment.title }}</td>
+        <td>{{ assignment.description }}</td>
+        <td>{{ assignment.deadline }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Notes</h3>
+<table>
+    <tr>
+        <th>Subject</th>
+        <th>Title</th>
+        <th>Content</th>
+    </tr>
+    {% for note in notes %}
+    <tr>
+        <td>{{ note.subject }}</td>
+        <td>{{ note.title }}</td>
+        <td>{{ note.content }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Fees</h3>
+<table>
+    <tr>
+        <th>Amount</th>
+        <th>Due Date</th>
+        <th>Status</th>
+    </tr>
+    {% for fee in fees %}
+    <tr>
+        <td>${{ fee.amount }}</td>
+        <td>{{ fee.due_date }}</td>
+        <td>{{ fee.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
